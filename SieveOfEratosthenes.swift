@@ -1,5 +1,5 @@
     func sieve(_ num: Int) -> [Int] {
-        guard num >= 2 else { return Set<Int>() }
+        guard num >= 2 else { return [] }
         
         var primes = Array(repeating: true, count: num + 1)
         var ans = [Int]()
