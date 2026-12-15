@@ -1,21 +1,19 @@
-class Node<T> {
-    var value: T
-    var next: Node?
-    var prev: Node?
+final class Deque<T> {
+    private final class Node {
+        var value: T
+        var next: Node?
+        weak var prev: Node?
 
-    init(_ value: T) {
-        self.value = value
+        init(_ value: T) {
+            self.value = value
+        }
     }
-}
 
-class Deque<T> {
-    private(set) var count: Int = 0 // Tracks the number of elements
-    var head: Node<T>?
-    var tail: Node<T>?
+    private(set) var count: Int = 0
+    private var head: Node?
+    private var tail: Node?
 
-    func isEmpty() -> Bool {
-        return count == 0
-    }
+    var isEmpty: Bool { count == 0 }
 
     func pushFront(_ value: T) {
         let newNode = Node(value)
@@ -43,33 +41,26 @@ class Deque<T> {
 
     func popFront() -> T? {
         guard let head = head else { return nil }
-        let value = head.value
         self.head = head.next
         head.next?.prev = nil
-        if head.next == nil { // If there's no next node, tail should be nil
+        if self.head == nil {
             tail = nil
         }
         count -= 1
-        return value
+        return head.value
     }
 
     func popBack() -> T? {
         guard let tail = tail else { return nil }
-        let value = tail.value
         self.tail = tail.prev
         tail.prev?.next = nil
-        if tail.prev == nil { // If there's no previous node, head should be nil
+        if self.tail == nil {
             head = nil
         }
         count -= 1
-        return value
+        return tail.value
     }
 
-    func peekFront() -> T? {
-        return head?.value
-    }
-
-    func peekBack() -> T? {
-        return tail?.value
-    }
+    func peekFront() -> T? { head?.value }
+    func peekBack() -> T? { tail?.value }
 }
